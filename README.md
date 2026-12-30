@@ -2,7 +2,7 @@
 
 Aplikasi web statis berisi landing page dan kuis gaya belajar. Pengguna menjawab 8 pertanyaan, mengisi nama dan email, lalu mendapat hasil: visual, auditori, atau kinestetik, lengkap dengan tips singkat.
 
-Demo: https://inieyyy.github.io/belajarpas/
+Demo: https://inieyyy.github.io/belajarpas-demo/
 
 ![Pratinjau landing page](screenshots/01-landing-desktop.png)
 
