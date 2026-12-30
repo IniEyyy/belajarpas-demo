@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kuis Gaya Belajar | BelajarPas</title>
+  <meta name="description" content="Kuis gaya belajar BelajarPas: 8 pertanyaan singkat, isi nama dan email, lalu lihat hasil gaya belajarmu (visual, auditori, atau kinestetik) beserta tips belajar.">
+  <meta name="theme-color" content="#f5f5ee">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="../assets/kuis.css">
+  <!--
+    Meta Pixel (simulasi):
+    Tempel base code Meta Pixel dari Events Manager di sini, lalu ganti PIXEL_ID.
+    Selama fbq belum dimuat, trackEvent() hanya mencatat event ke window.dataLayer.
+  -->
+  <script>
+    window.BELAJARPAS_PIXEL_ID = "";
+    window.dataLayer = window.dataLayer || [];
+    window.trackEvent = function (name, params) {
+      window.dataLayer.push(Object.assign({ event: name }, params || {}));
+      if (typeof window.fbq === "function") {
+        if (name === "QuizCompleted") {
+          window.fbq("trackCustom", name, params || {});
+        } else {
+          window.fbq("track", name, params || {});
+        }
+      }
+    };
+    window.trackEvent("PageView", { page: "kuis" });
+  </script>
+</head>
+<body class="quiz-body">
+  <header class="quiz-header">
+    <div class="wrap">
+      <div class="quiz-top">
+        <a class="brand" href="../" aria-label="BelajarPas, kembali ke beranda">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="4" y="5" width="24" height="6" rx="3" fill="#2f5bff"/>
+            <rect x="4" y="13" width="18" height="6" rx="3" fill="#e56a12"/>
+            <rect x="4" y="21" width="12" height="6" rx="3" fill="#128f63"/>
+          </svg>
+          <span>BelajarPas</span>
+        </a>
+        <span class="quiz-meta" id="quiz-meta" hidden>Soal <b id="meta-now">1</b> dari <span id="meta-total">8</span></span>
+      </div>
+      <div class="quiz-progress" id="quiz-progress" hidden aria-hidden="true">
+        <span class="quiz-progress-cover" id="progress-cover"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="quiz-shell">
+    <!-- Layar pembuka -->
+    <section class="screen intro" id="screen-intro">
+      <p class="eyebrow">Kuis Gaya Belajar</p>
+      <h1>Tahu cara belajar yang <span class="mark">paling pas</span> buatmu.</h1>
+      <ul class="intro-chips" aria-label="Tiga gaya belajar">
+        <li>Visual</li>
+        <li>Auditori</li>
+        <li>Kinestetik</li>
+      </ul>
+      <p>Jawab 8 pertanyaan tentang kebiasaan belajarmu sehari-hari. Tidak ada jawaban benar atau salah. Pilih yang paling mendekati dirimu.</p>
+      <ul class="intro-facts">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+          8 pertanyaan
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+          Sekitar 3 menit
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+          Hasil langsung tampil
+        </li>
+      </ul>
+      <button class="btn" id="btn-start" type="button">
+        Mulai Kuis
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </button>
+      <p class="intro-note">Tanpa login · tanpa install · gratis</p>
+    </section>
+
+    <!-- Layar pertanyaan -->
+    <section class="screen" id="screen-question" hidden>
+      <p class="question-eyebrow" id="question-eyebrow">Soal 1 dari 8</p>
+      <h1 class="question-text" id="question-text"></h1>
+      <div class="options" id="options" role="group" aria-labelledby="question-text"></div>
+      <div class="question-nav">
+        <button class="link-btn" id="btn-back" type="button">← Kembali</button>
+      </div>
+    </section>
+
+    <!-- Layar formulir nama dan email -->
+    <section class="screen gate" id="screen-gate" hidden>
+      <p class="question-eyebrow">Satu langkah lagi</p>
+      <h1>Hasilmu sudah siap!</h1>
+      <p>Isi nama dan email dulu, lalu hasil gaya belajarmu langsung terbuka di layar ini.</p>
+      <span class="gate-done">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+        8 dari 8 pertanyaan terjawab
+      </span>
+      <form id="gate-form" novalidate>
+        <div class="field">
+          <label for="input-name">Nama panggilan</label>
+          <input id="input-name" name="name" type="text" autocomplete="given-name" placeholder="Contoh: Rani" maxlength="40" aria-describedby="name-error">
+          <p class="field-error" id="name-error"></p>
+        </div>
+        <div class="field">
+          <label for="input-email">Email</label>
+          <input id="input-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="nama@email.com" maxlength="120" aria-describedby="email-error">
+          <p class="field-error" id="email-error"></p>
+        </div>
+        <button class="btn btn-block" type="submit">
+          Lihat Hasil Belajarku
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </button>
+      </form>
+      <p class="gate-note">Data ini hanya dipakai untuk menampilkan hasil di halaman ini dan tidak dikirim ke server.</p>
+      <button class="link-btn gate-back" id="btn-gate-back" type="button">← Kembali ke pertanyaan terakhir</button>
+    </section>
+
+    <!-- Layar hasil -->
+    <section class="screen result" id="screen-result" hidden>
+      <p class="result-hello" id="result-hello"></p>
+      <div class="result-hero" id="result-hero">
+        <span class="result-label">Gaya belajar dominan</span>
+        <p class="result-style" id="result-style"></p>
+        <p class="result-tagline" id="result-tagline"></p>
+        <p class="result-desc" id="result-desc"></p>
+      </div>
+      <p class="tie-note" id="tie-note" hidden></p>
+
+      <div class="result-block">
+        <h2>Skor ketiga gaya</h2>
+        <div class="scores" id="scores"></div>
+      </div>
+
+      <div class="result-block">
+        <h2>Tips belajar untukmu</h2>
+        <ol class="tips" id="tips"></ol>
+      </div>
+
+      <p class="result-disclaimer">Hasil ini gambaran preferensi belajar, bukan diagnosis. Tetap coba tips dari gaya terkuat keduamu supaya cara belajarmu makin pas.</p>
+
+      <div class="result-actions">
+        <button class="btn" id="btn-restart" type="button">Ulangi Kuis</button>
+        <a class="btn btn-ghost" href="../">Kembali ke Beranda</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="quiz-foot">
+    BelajarPas · Jawabanmu diproses di browser. <a href="../">Tentang kuis ini</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
